@@ -33,14 +33,8 @@ export function AccountPanel() {
   const config = getAuthConfiguration();
   return (
     <div className="page account-page">
-      <p className="page-location">
-        <Icon name="member" />
-        會員與備份
-      </p>
-      <h1>管理帳號與學習資料</h1>
-      <p className="intro-copy">
-        登入後使用自己的學習空間，並選擇何時備份到雲端。
-      </p>
+      <h1>帳號與學習資料</h1>
+      <p className="intro-copy">登入後即可管理個人筆記、學習進度與雲端備份。</p>
       {config.status !== "ready" ? (
         <div className="account-card">
           <h2>會員功能尚未啟用</h2>
@@ -69,14 +63,37 @@ export function AccountPanel() {
           <div className="account-layout">
             {/* The shared panel keeps its form step while it checks the session. */}
             <AuthForms />
-            <aside className="account-info">
-              <h2>登入後的資料怎麼保存？</h2>
-              <ul>
-                <li>每個帳號有自己的本機筆記與進度。</li>
-                <li>訪客資料會留在原本空間，可自行決定是否匯入。</li>
-                <li>雲端備份採手動操作，先合併已有備份再上傳。</li>
-                <li>登出後回到訪客空間，畫面會移除會員資料。</li>
-              </ul>
+            <aside className="account-info" aria-labelledby="storage-guide">
+              <h2 id="storage-guide">我的資料存在哪裡？</h2>
+              <dl className="storage-guide">
+                <div className="storage-stop">
+                  <dt>
+                    <Icon name="monitor" />
+                    訪客空間
+                  </dt>
+                  <dd>
+                    筆記與進度保存在這個瀏覽器。登入後，可以選擇把訪客資料匯入帳號。
+                  </dd>
+                </div>
+                <div className="storage-stop">
+                  <dt>
+                    <Icon name="member" />
+                    會員空間
+                  </dt>
+                  <dd>
+                    每個帳號都有獨立的本機資料。登出後會回到訪客空間，會員筆記也會從畫面收起。
+                  </dd>
+                </div>
+                <div className="storage-stop">
+                  <dt>
+                    <Icon name="upload" />
+                    雲端備份
+                  </dt>
+                  <dd>
+                    由你決定何時備份。若雲端已有資料，先與本機資料合併，再上傳。
+                  </dd>
+                </div>
+              </dl>
             </aside>
           </div>
           {error ? (

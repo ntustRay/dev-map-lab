@@ -14,7 +14,7 @@ import {
 
 const root = path.join(process.cwd(), "content");
 const highlighter = createHighlighter({
-  themes: ["github-light"],
+  themes: ["github-light", "github-dark"],
   langs: ["javascript", "typescript", "json", "bash", "sql", "text"],
 });
 let loaded: Promise<{ catalog: Catalog; lessons: Lesson[] }> | null = null;
@@ -43,7 +43,8 @@ async function readContent() {
         lang: codeHighlighter.getLoadedLanguages().includes(language)
           ? language
           : "text",
-        theme: "github-light",
+        themes: { light: "github-light", dark: "github-dark" },
+        defaultColor: false,
       }),
   });
   const lessons = await Promise.all(
