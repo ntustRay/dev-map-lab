@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "../components/app-shell";
 import { loadContent } from "../content/load";
+import { restoreAppearance } from "../core/appearance";
 import "./globals.css";
 import "@ntustray/web-authentication-component/styles.css";
 
@@ -27,7 +28,11 @@ export default async function RootLayout({
     questionCount: questions.length,
   }));
   return (
-    <html lang="zh-Hant">
+    <html lang="zh-Hant" suppressHydrationWarning>
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Static first-paint script contains only the preference key. */}
+        <script dangerouslySetInnerHTML={{ __html: restoreAppearance }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           跳到主要內容

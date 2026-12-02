@@ -38,7 +38,9 @@ it("切換本機資料空間時保留會員表單和已輸入的內容", async (
         </AppShell>,
       ),
     );
-    const email = host.querySelector("input");
+    const emailField = () =>
+      host.querySelector<HTMLInputElement>('input[type="email"]');
+    const email = emailField();
     if (!email) throw new Error("找不到會員表單。");
     email.value = "member@example.com";
 
@@ -46,12 +48,12 @@ it("切換本機資料空間時保留會員表單和已輸入的內容", async (
       useAuth.setState({ status: "checking" });
       useWorkspace.getState().lock();
     });
-    expect(host.querySelector("input")).toBe(email);
+    expect(emailField()).toBe(email);
     await act(async () => {
       useAuth.setState({ status: "signed-out" });
       useWorkspace.setState({ scope: "guest" });
     });
-    expect(host.querySelector("input")?.value).toBe("member@example.com");
+    expect(emailField()?.value).toBe("member@example.com");
   } finally {
     await act(async () => root.unmount());
     host.remove();

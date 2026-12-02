@@ -17,7 +17,7 @@ export function AuthForms() {
   return (
     <AuthProvider controller={controller} locale="zh-TW">
       <AuthPanel
-        className="account-card"
+        className="account-auth"
         slots={{
           field: ({ secret, ...props }) =>
             secret ? (

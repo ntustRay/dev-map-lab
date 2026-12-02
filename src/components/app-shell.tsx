@@ -6,6 +6,7 @@ import { Fragment, type ReactNode, useState } from "react";
 import { useAuth } from "../auth/state";
 import type { Catalog, LessonSummary } from "../core/content-schema";
 import { useWorkspace } from "../storage/workspace";
+import { AppearanceControl } from "./appearance-control";
 import { AuthBridge } from "./auth-bridge";
 import { Brand, Icon } from "./icons";
 
@@ -147,6 +148,7 @@ export function AppShell({
                   ? "儲存中…"
                   : "本機資料已就緒"}
           </span>
+          <AppearanceControl />
         </header>
         {error ? (
           <div className="storage-error" role="alert">
