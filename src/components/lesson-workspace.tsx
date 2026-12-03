@@ -149,7 +149,7 @@ export function LessonWorkspace({
             <div className="inline-notice" role="status">
               <p>{notice}</p>
               <button
-                className="icon-button"
+                className="mc-icon-button icon-button"
                 aria-label="關閉提示"
                 type="button"
                 onClick={() => setNotice(null)}
@@ -213,7 +213,7 @@ export function LessonWorkspace({
                   </span>
                   <button
                     type="button"
-                    className="button primary small"
+                    className="mc-button button primary small"
                     disabled={!ready}
                     onClick={() => addNote(selection)}
                   >
@@ -221,7 +221,7 @@ export function LessonWorkspace({
                     新增選取筆記
                   </button>
                   <button
-                    className="icon-button"
+                    className="mc-icon-button icon-button"
                     aria-label="取消選取註記"
                     type="button"
                     onClick={() => setSelection(null)}
@@ -237,7 +237,7 @@ export function LessonWorkspace({
                 </div>
                 <button
                   type="button"
-                  className="button primary"
+                  className="mc-button button primary"
                   onClick={() => setTab("practice")}
                 >
                   開始練習

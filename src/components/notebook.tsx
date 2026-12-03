@@ -80,7 +80,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
         </div>
         <div className="backup-actions">
           <button
-            className="button secondary"
+            className="mc-button button secondary"
             type="button"
             disabled={!ready || busy}
             onClick={() => picker.current?.click()}
@@ -89,7 +89,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
             {busy ? "匯入中…" : "匯入備份"}
           </button>
           <button
-            className="button primary"
+            className="mc-button button primary"
             type="button"
             disabled={!ready || busy}
             onClick={() => void exportAll()}
@@ -98,7 +98,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
             匯出全部資料
           </button>
           <input
-            className="sr-only"
+            className="mc-sr-only"
             type="file"
             accept="application/json,.json"
             ref={picker}
@@ -124,7 +124,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
       <div className="notebook-filters">
         <label className="search-field">
           <Icon name="search" />
-          <span className="sr-only">搜尋筆記</span>
+          <span className="mc-sr-only">搜尋筆記</span>
           <input
             type="search"
             value={query}
@@ -133,9 +133,9 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
           />
         </label>
         <label>
-          <span className="sr-only">依單元篩選</span>
+          <span className="mc-sr-only">依單元篩選</span>
           <select
-            className="text-input"
+            className="mc-field text-input"
             value={lessonId}
             onChange={(event) => setLessonId(event.target.value)}
           >
@@ -156,7 +156,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
           <Icon name="note" size={32} />
           <h2>{query || lessonId ? "沒有符合的筆記" : "還沒有筆記"}</h2>
           <p>打開單元，記下整頁重點，或在不理解的段落旁加一則註記。</p>
-          <Link className="button primary" href="/">
+          <Link className="mc-button button primary" href="/">
             打開學習地圖
             <Icon name="arrow" />
           </Link>
@@ -167,7 +167,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
             <article className="notebook-entry" key={note.id}>
               <header>
                 <div>
-                  <span className="type-label">
+                  <span className="mc-badge type-label">
                     {note.anchor.kind === "page" ? "整頁筆記" : "段落筆記"}
                   </span>
                   <Link href={`/learn/${note.lessonId}/`}>
@@ -175,7 +175,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
                   </Link>
                 </div>
                 <button
-                  className="icon-button"
+                  className="mc-icon-button icon-button"
                   type="button"
                   aria-label="刪除筆記"
                   onClick={() => {
@@ -189,7 +189,7 @@ export function Notebook({ lessons }: { lessons: LessonSummary[] }) {
               {note.anchor.kind === "selection" ? (
                 <blockquote>{note.anchor.quote}</blockquote>
               ) : null}
-              <label className="sr-only" htmlFor={`notebook-${note.id}`}>
+              <label className="mc-sr-only" htmlFor={`notebook-${note.id}`}>
                 編輯筆記內容
               </label>
               <textarea

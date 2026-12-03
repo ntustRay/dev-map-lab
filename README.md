@@ -10,7 +10,7 @@
 - 選擇題：單選、多選、逐題解析。
 - 填充題：可接受多種答案，逐題設定正規化規則。
 - 簡答題：依得分點給出文字規準參考分數、缺少的概念與參考答案。
-- JS／TS 實作題：CodeMirror highlight、程式草稿、逐筆測資、Console、錯誤、逾時及停止執行。
+- JS／TS 實作題：CodeMirror highlight、程式草稿、逐筆測資、Console、錯誤、逾時及停止執行。可在執行按鈕旁開啟全部測資通過的提示音。
 - 教材：Markdown、Shiki code highlight、固定段落 ID。
 - 筆記：整頁、段落、選取文字／程式碼註記、Markdown 匯出。
 - IndexedDB 保存筆記、閱讀進度、作答與程式草稿；JSON 備份與合併匯入。

@@ -1,5 +1,6 @@
 "use client";
 
+import { createCuePlayer } from "micro-cues/audio";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
@@ -41,7 +42,7 @@ export function Exercises({
   return (
     <div className="exercises">
       <fieldset className="question-tabs">
-        <legend className="sr-only">選擇練習題</legend>
+        <legend className="mc-sr-only">選擇練習題</legend>
         {questions.map((question, index) => {
           const passed =
             ready &&
@@ -134,7 +135,7 @@ function QuestionPanel({
   return (
     <section className="question-panel">
       <div className="question-heading">
-        <span className="type-label">
+        <span className="mc-badge type-label">
           {labels[question.type]}
           {question.type === "choice" && question.multiple ? "・多選" : ""}
         </span>
@@ -144,7 +145,7 @@ function QuestionPanel({
       <p className="question-prompt">{question.prompt}</p>
       {question.type === "choice" ? (
         <fieldset className="choice-options">
-          <legend className="sr-only">{question.prompt}</legend>
+          <legend className="mc-sr-only">{question.prompt}</legend>
           {question.options.map((option, index) => (
             <label
               className={`choice-option ${selected.includes(option.id) ? "chosen" : ""}`}
@@ -178,7 +179,7 @@ function QuestionPanel({
         <label className="answer-label">
           你的答案
           <input
-            className="text-input"
+            className="mc-field text-input"
             value={answer}
             onChange={(event) => updateAnswer(event.target.value)}
             maxLength={1000}
@@ -192,7 +193,7 @@ function QuestionPanel({
           <label className="answer-label">
             你的理解
             <textarea
-              className="answer-textarea"
+              className="mc-field answer-textarea"
               value={answer}
               onChange={(event) => updateAnswer(event.target.value)}
               maxLength={5000}
@@ -213,9 +214,9 @@ function QuestionPanel({
         />
       ) : (
         <>
-          <div className="question-actions">
+          <div className="mc-toolbar question-actions">
             <button
-              className="button primary"
+              className="mc-button mc-focus mc-press button primary"
               type="button"
               disabled={
                 busy ||
@@ -251,6 +252,33 @@ function CodeExercise({
   question: CodeQuestion;
   lessonId: string;
 }) {
+  const [soundsEnabled, setSoundsEnabled] = useState(false);
+  const player = useRef<ReturnType<typeof createCuePlayer> | null>(null);
+  useEffect(() => {
+    try {
+      setSoundsEnabled(
+        window.localStorage.getItem("dev-map-lab:run-sound") === "on",
+      );
+    } catch {
+      /* The toggle still works for this session. */
+    }
+    return () => player.current?.dispose();
+  }, []);
+  function updateSound(enabled: boolean) {
+    setSoundsEnabled(enabled);
+    try {
+      window.localStorage.setItem(
+        "dev-map-lab:run-sound",
+        enabled ? "on" : "off",
+      );
+    } catch {
+      /* Browser storage is optional. */
+    }
+    if (!enabled) {
+      player.current?.dispose();
+      player.current = null;
+    }
+  }
   const [language, setLanguage] = useState<Language>("javascript");
   const drafts = useWorkspace((state) => state.drafts);
   const saveDraft = useWorkspace((state) => state.saveDraft);
@@ -270,6 +298,10 @@ function CodeExercise({
     void saveDraft(question, language, value);
   }
   async function run() {
+    if (controller.current) return;
+    if (soundsEnabled) player.current ??= createCuePlayer();
+    const cuePlayer = soundsEnabled ? player.current : null;
+    const audioReady = cuePlayer?.unlock();
     const isCurrent = captureWorkspace();
     const abort = new AbortController();
     controller.current = abort;
@@ -284,6 +316,12 @@ function CodeExercise({
       );
       if (abort.signal.aborted || !isCurrent()) return;
       setResult(output);
+      if (output.grade.passed && cuePlayer && audioReady) {
+        void audioReady.then((ready) => {
+          if (ready && !abort.signal.aborted && isCurrent())
+            cuePlayer.play("success");
+        });
+      }
       await recordAttempt(lessonId, question, source, output.grade);
     } catch (cause) {
       if (!abort.signal.aborted)
@@ -297,9 +335,9 @@ function CodeExercise({
   }
   return (
     <div className="code-exercise">
-      <div className="editor-toolbar">
+      <div className="mc-toolbar editor-toolbar">
         <fieldset className="segmented-control">
-          <legend className="sr-only">程式語言</legend>
+          <legend className="mc-sr-only">程式語言</legend>
           <button
             type="button"
             disabled={busy}
@@ -351,10 +389,10 @@ function CodeExercise({
         </span>
         <span>TS 僅轉譯，程式碼最多 50,000 字元</span>
       </div>
-      <div className="question-actions">
+      <div className="mc-toolbar question-actions">
         {busy ? (
           <button
-            className="button secondary"
+            className="mc-button mc-focus mc-press button secondary"
             type="button"
             onClick={() => {
               controller.current?.abort();
@@ -366,7 +404,7 @@ function CodeExercise({
           </button>
         ) : (
           <button
-            className="button primary"
+            className="mc-button mc-focus mc-press button primary"
             type="button"
             disabled={!source.trim()}
             onClick={() => void run()}
@@ -375,6 +413,14 @@ function CodeExercise({
             執行全部測資
           </button>
         )}
+        <label className="field-help">
+          <input
+            type="checkbox"
+            checked={soundsEnabled}
+            onChange={(event) => updateSound(event.target.checked)}
+          />{" "}
+          全部通過時播放提示音
+        </label>
         <span className="field-help">
           {busy
             ? "正在隔離環境執行…"

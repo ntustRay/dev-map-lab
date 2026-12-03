@@ -86,7 +86,10 @@ export function Dashboard({
             <h2>{next.title}</h2>
             <p>{next.summary}</p>
           </div>
-          <Link href={`/learn/${next.id}/`} className="button primary">
+          <Link
+            href={`/learn/${next.id}/`}
+            className="mc-button button primary"
+          >
             {completed.size > 0 ? "繼續學習" : "開始學習"}
             <Icon name="arrow" />
           </Link>
@@ -99,7 +102,7 @@ export function Dashboard({
         </div>
         <label className="search-field">
           <Icon name="search" />
-          <span className="sr-only">搜尋單元與主題</span>
+          <span className="mc-sr-only">搜尋單元與主題</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -115,7 +118,7 @@ export function Dashboard({
           <p>試試「TypeScript」、「API」或「快取」。</p>
           <button
             type="button"
-            className="button secondary"
+            className="mc-button button secondary"
             onClick={() => setQuery("")}
           >
             清除搜尋

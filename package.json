@@ -35,7 +35,8 @@
     "sucrase": "^3.35.0",
     "zod": "^4.1.12",
     "zustand": "^5.0.8",
-    "@ntustray/web-authentication-component": "0.3.0"
+    "@ntustray/web-authentication-component": "0.3.0",
+    "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.4",

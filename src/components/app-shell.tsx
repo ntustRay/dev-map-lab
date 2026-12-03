@@ -36,7 +36,7 @@ export function AppShell({
     <div className="app-shell">
       <AuthBridge />
       <button
-        className="mobile-menu icon-button"
+        className="mc-icon-button mobile-menu icon-button"
         type="button"
         aria-label={menuOpen ? "關閉導覽" : "開啟導覽"}
         aria-expanded={menuOpen}
