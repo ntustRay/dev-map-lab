@@ -50,14 +50,14 @@ export function AppearanceControl() {
 
   return (
     <fieldset className="appearance-control">
-      <legend className="sr-only">顯示模式</legend>
+      <legend className="mc-sr-only">顯示模式</legend>
       {choices.map(({ value, label, icon }) => (
         <label
           key={value}
           title={value === "system" ? "跟隨系統外觀" : `${label}模式`}
         >
           <input
-            className="sr-only"
+            className="mc-sr-only"
             type="radio"
             name="appearance"
             value={value}

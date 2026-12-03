@@ -42,12 +42,12 @@ export function AccountPanel() {
           <p>
             現有筆記與進度保存在這個瀏覽器。設定完成後，可選擇將訪客資料匯入自己的帳號。
           </p>
-          <div className="account-actions">
-            <Link className="button primary" href="/">
+          <div className="mc-toolbar account-actions">
+            <Link className="mc-button button primary" href="/">
               繼續本機學習
             </Link>
             <a
-              className="button secondary"
+              className="mc-button button secondary"
               href="https://github.com/ntustRay/dev-map-lab/blob/main/docs/MEMBERSHIP.md"
               target="_blank"
               rel="noreferrer"
@@ -219,12 +219,12 @@ function MemberAccount({ member }: { member: Member }) {
     <>
       <div className="member-summary">
         <div>
-          <span className="type-label">已登入</span>
+          <span className="mc-badge type-label">已登入</span>
           <strong>{member.email ?? "會員帳號"}</strong>
           <p>目前顯示的是這個帳號的本機學習資料。</p>
         </div>
         <button
-          className="button secondary"
+          className="mc-button button secondary"
           type="button"
           onClick={() => {
             void signOutMember().catch((cause) => setError(message(cause)));
@@ -259,7 +259,7 @@ function MemberAccount({ member }: { member: Member }) {
             <label>
               顯示名稱
               <input
-                className="text-input"
+                className="mc-field text-input"
                 autoComplete="nickname"
                 maxLength={80}
                 value={displayName}
@@ -268,7 +268,7 @@ function MemberAccount({ member }: { member: Member }) {
               />
             </label>
             <button
-              className="button secondary"
+              className="mc-button button secondary"
               type="submit"
               disabled={busy || !checked || !ready}
             >
@@ -290,9 +290,9 @@ function MemberAccount({ member }: { member: Member }) {
             MB。已有備份時，先讀取並合併，再上傳本機資料。合併時相同 ID
             保留更新時間較新的版本。
           </p>
-          <div className="account-actions">
+          <div className="mc-toolbar account-actions">
             <button
-              className="button secondary"
+              className="mc-button button secondary"
               type="button"
               disabled={busy || !ready || pendingWrites > 0}
               onClick={() => void operate(mergeCloud)}
@@ -301,7 +301,7 @@ function MemberAccount({ member }: { member: Member }) {
               讀取雲端並合併
             </button>
             <button
-              className="button primary"
+              className="mc-button button primary"
               type="button"
               disabled={
                 busy || !ready || pendingWrites > 0 || !checked || !merged
@@ -336,9 +336,9 @@ function MemberAccount({ member }: { member: Member }) {
             />
             我確認將這個瀏覽器的訪客資料加入 {member.email ?? "目前帳號"}。
           </label>
-          <div className="account-actions">
+          <div className="mc-toolbar account-actions">
             <button
-              className="button secondary"
+              className="mc-button button secondary"
               type="button"
               disabled={
                 busy || !ready || !allowGuestImport || pendingWrites > 0

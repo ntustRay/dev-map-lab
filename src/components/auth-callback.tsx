@@ -43,7 +43,7 @@ export function AuthCallback() {
             <p className="inline-error" role="alert">
               {error}
             </p>
-            <Link className="button primary" href="/account/">
+            <Link className="mc-button button primary" href="/account/">
               回到會員頁
             </Link>
           </>

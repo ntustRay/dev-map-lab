@@ -72,7 +72,7 @@ export function NotesPanel({
           <h2>我的筆記</h2>
         </div>
         <button
-          className="icon-button"
+          className="mc-icon-button icon-button"
           type="button"
           aria-label="匯出本單元 Markdown 筆記"
           title="匯出 Markdown"
@@ -104,7 +104,7 @@ export function NotesPanel({
         <p className="loading-text">載入筆記…</p>
       ) : mode === "page" ? (
         <div className="page-note">
-          <label className="sr-only" htmlFor="page-note">
+          <label className="mc-sr-only" htmlFor="page-note">
             本單元整頁筆記
           </label>
           <textarea
@@ -154,7 +154,7 @@ export function NotesPanel({
                   {note.anchor.kind === "selection" ? "文字註記" : "段落註記"}
                 </span>
                 <button
-                  className="icon-button"
+                  className="mc-icon-button icon-button"
                   type="button"
                   aria-label="刪除這則筆記"
                   onClick={() => {
@@ -168,7 +168,7 @@ export function NotesPanel({
               {note.anchor.kind === "selection" ? (
                 <blockquote>{note.anchor.quote}</blockquote>
               ) : null}
-              <label className="sr-only" htmlFor={`note-${note.id}`}>
+              <label className="mc-sr-only" htmlFor={`note-${note.id}`}>
                 編輯段落筆記
               </label>
               <textarea
@@ -230,7 +230,7 @@ function AnnotationComposer({
       ) : (
         <p>筆記會連結到這個段落。</p>
       )}
-      <label className="sr-only" htmlFor="annotation-draft">
+      <label className="mc-sr-only" htmlFor="annotation-draft">
         新增註記內容
       </label>
       <textarea
@@ -243,14 +243,14 @@ function AnnotationComposer({
       />
       <div>
         <button
-          className="button secondary small"
+          className="mc-button button secondary small"
           type="button"
           onClick={onCancel}
         >
           取消
         </button>
         <button
-          className="button primary small"
+          className="mc-button button primary small"
           disabled={!body.trim()}
           type="submit"
         >

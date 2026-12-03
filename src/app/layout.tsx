@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppShell } from "../components/app-shell";
 import { loadContent } from "../content/load";
 import { restoreAppearance } from "../core/appearance";
+import "micro-cues/ui.css";
 import "./globals.css";
 import "@ntustray/web-authentication-component/styles.css";
 
@@ -34,7 +35,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: restoreAppearance }} />
       </head>
       <body>
-        <a className="skip-link" href="#main-content">
+        <a className="mc-focus skip-link" href="#main-content">
           跳到主要內容
         </a>
         <AppShell catalog={catalog} lessons={summaries}>
