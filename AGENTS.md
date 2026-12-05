@@ -43,3 +43,7 @@
 ## Shared authentication
 
 Use the published @ntustray/web-authentication-component npm package for authentication UI, state and adapters. Preserve the Managed Neon SDK, existing user IDs, six-digit OTP, server verification, RLS and account-isolated IndexedDB. Update shared behavior in the package before updating this dependency and lockfile. Existing short passwords remain valid for sign-in.
+
+## 專案導覽
+
+從[架構與資料流](agents/architecture/README.md)找修改入口。[project.json](project.json) 提供看板可讀的路徑與驗證指令。變更流程後，在已啟用 RepoTrail 的環境執行 `codegraph sync`，核對 `.repotrail/workflow.json` 的來源位置。

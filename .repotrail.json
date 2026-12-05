@@ -1,0 +1,25 @@
+{
+  "publishWorkflow": true,
+  "annotations": [
+    {
+      "from": "src/core",
+      "to": "src/workers",
+      "kind": "worker",
+      "label": "程式題執行器建立獨立 Worker",
+      "evidence": {
+        "path": "src/core/code-client.ts",
+        "fragment": "new URL(\"../workers/code.worker.ts\", import.meta.url)"
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/auth",
+      "kind": "backup",
+      "label": "會員畫面提交備份及預期 revision",
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "fragment": "const receipt = await saveCloudSnapshot(member.id, revision, backup);"
+      }
+    }
+  ]
+}

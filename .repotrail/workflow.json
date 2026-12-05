@@ -1,0 +1,424 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "973f79cc5a8e7397bd6615e9313fea3ca6e6e2a3e5199d2ffb745f1fc487329d",
+  "partial": false,
+  "totals": {
+    "modules": 11,
+    "connections": 34,
+    "annotations": 2
+  },
+  "modules": [
+    {
+      "id": ".",
+      "label": "根目錄"
+    },
+    {
+      "id": ".github",
+      "label": ".github"
+    },
+    {
+      "id": "scripts",
+      "label": "scripts"
+    },
+    {
+      "id": "src/app",
+      "label": "src/app"
+    },
+    {
+      "id": "src/auth",
+      "label": "src/auth"
+    },
+    {
+      "id": "src/components",
+      "label": "src/components"
+    },
+    {
+      "id": "src/content",
+      "label": "src/content"
+    },
+    {
+      "id": "src/core",
+      "label": "src/core"
+    },
+    {
+      "id": "src/storage",
+      "label": "src/storage"
+    },
+    {
+      "id": "src/workers",
+      "label": "src/workers"
+    },
+    {
+      "id": "tests",
+      "label": "tests"
+    }
+  ],
+  "connections": [
+    {
+      "from": "src/components",
+      "to": "src/storage",
+      "kind": "calls",
+      "count": 59,
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "line": 125
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/auth",
+      "kind": "calls",
+      "count": 53,
+      "evidence": {
+        "path": "tests/member-cloud.test.ts",
+        "line": 52
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/storage",
+      "kind": "calls",
+      "count": 52,
+      "evidence": {
+        "path": "tests/member-form.test.tsx",
+        "line": 21
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 37,
+      "evidence": {
+        "path": "src/components/app-shell.tsx",
+        "line": 7
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 34,
+      "evidence": {
+        "path": "tests/code-runner.test.ts",
+        "line": 12
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/storage",
+      "kind": "imports",
+      "count": 29,
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "line": 18
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/auth",
+      "kind": "imports",
+      "count": 27,
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "line": 6
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 23,
+      "evidence": {
+        "path": "tests/code-runner.test.ts",
+        "line": 5
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/storage",
+      "kind": "imports",
+      "count": 23,
+      "evidence": {
+        "path": "tests/content-and-anchors.test.ts",
+        "line": 5
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/auth",
+      "kind": "imports",
+      "count": 20,
+      "evidence": {
+        "path": "tests/member-cloud.test.ts",
+        "line": 19
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/auth",
+      "kind": "calls",
+      "count": 16,
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "line": 27
+      }
+    },
+    {
+      "from": "src/storage",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 13,
+      "evidence": {
+        "path": "src/storage/database.ts",
+        "line": 2
+      }
+    },
+    {
+      "from": "src/app",
+      "to": "src/components",
+      "kind": "imports",
+      "count": 12,
+      "evidence": {
+        "path": "src/app/account/page.tsx",
+        "line": 2
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/content",
+      "kind": "calls",
+      "count": 10,
+      "evidence": {
+        "path": "tests/code-runner.test.ts",
+        "line": 15
+      }
+    },
+    {
+      "from": "src/auth",
+      "to": "src/storage",
+      "kind": "calls",
+      "count": 9,
+      "evidence": {
+        "path": "src/auth/actions.ts",
+        "line": 78
+      }
+    },
+    {
+      "from": "src/app",
+      "to": "src/content",
+      "kind": "imports",
+      "count": 8,
+      "evidence": {
+        "path": "src/app/layout.tsx",
+        "line": 4
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 8,
+      "evidence": {
+        "path": "src/components/appearance-control.tsx",
+        "line": 25
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/content",
+      "kind": "imports",
+      "count": 8,
+      "evidence": {
+        "path": "tests/code-runner.test.ts",
+        "line": 4
+      }
+    },
+    {
+      "from": "src/auth",
+      "to": "src/storage",
+      "kind": "imports",
+      "count": 7,
+      "evidence": {
+        "path": "src/auth/actions.ts",
+        "line": 7
+      }
+    },
+    {
+      "from": "src/content",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 7,
+      "evidence": {
+        "path": "src/content/load.ts",
+        "line": 6
+      }
+    },
+    {
+      "from": "src/app",
+      "to": "src/components",
+      "kind": "calls",
+      "count": 6,
+      "evidence": {
+        "path": "src/app/account/page.tsx",
+        "line": 9
+      }
+    },
+    {
+      "from": "src/app",
+      "to": "src/content",
+      "kind": "calls",
+      "count": 6,
+      "evidence": {
+        "path": "src/app/layout.tsx",
+        "line": 26
+      }
+    },
+    {
+      "from": "src/storage",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 5,
+      "evidence": {
+        "path": "src/storage/database.ts",
+        "line": 23
+      }
+    },
+    {
+      "from": "src/auth",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "src/auth/cloud.ts",
+        "line": 4
+      }
+    },
+    {
+      "from": "src/content",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 4,
+      "evidence": {
+        "path": "src/content/load.ts",
+        "line": 36
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "src/workers/code.worker.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/components",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "tests/member-form.test.tsx",
+        "line": 7
+      }
+    },
+    {
+      "from": "scripts",
+      "to": "src/content",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "scripts/check-content.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/app",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "src/app/layout.tsx",
+        "line": 5
+      }
+    },
+    {
+      "from": "src/core",
+      "to": "src/storage",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "src/core/anchors.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 2,
+      "evidence": {
+        "path": "src/workers/code.worker.ts",
+        "line": 8
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/components",
+      "kind": "calls",
+      "count": 2,
+      "evidence": {
+        "path": "tests/member-form.test.tsx",
+        "line": 1
+      }
+    },
+    {
+      "from": "scripts",
+      "to": "src/content",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "scripts/check-content.ts",
+        "line": 3
+      }
+    },
+    {
+      "from": "src/auth",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "src/auth/cloud.ts",
+        "line": 76
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "src/core",
+      "to": "src/workers",
+      "label": "程式題執行器建立獨立 Worker",
+      "kind": "worker",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/core/code-client.ts",
+        "line": 17
+      }
+    },
+    {
+      "from": "src/components",
+      "to": "src/auth",
+      "label": "會員畫面提交備份及預期 revision",
+      "kind": "backup",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/components/account-panel.tsx",
+        "line": 203
+      }
+    }
+  ]
+}
