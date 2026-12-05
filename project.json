@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-app",
+  "entrypoints": [
+    {
+      "path": "src/content/load.ts",
+      "purpose": "讀取並驗證教材、題庫和目錄"
+    },
+    {
+      "path": "src/app/learn/[slug]/page.tsx",
+      "purpose": "產生每個教材路由並連接學習工作區"
+    },
+    {
+      "path": "src/core/code-client.ts",
+      "purpose": "透過 Web Worker 執行實作題並處理中止"
+    },
+    {
+      "path": "src/storage/workspace.ts",
+      "purpose": "管理帳號範圍內的筆記、作答與草稿狀態"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "test": "bun run test",
+    "content": "bun run content:check",
+    "verify": "bun run verify"
+  }
+}
