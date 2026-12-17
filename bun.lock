@@ -12,12 +12,12 @@
         "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
         "@lezer/highlight": "1.2.5",
         "@neon/neon-js": "0.10.2",
-        "@ntustray/web-authentication-component": "0.3.0",
+        "@ntustray/web-authentication-component": "0.4.0",
         "codemirror": "6.0.2",
         "dexie": "^4.2.1",
         "gray-matter": "4.0.3",
         "markdown-it": "14.3.3",
-        "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00",
+        "micro-cues": "0.1.5",
         "next": "16.4.6",
         "quickjs-emscripten-core": "0.32.0",
         "react": "19.3.1",
@@ -211,7 +211,7 @@
 
     "@noble/hashes": ["@noble/hashes@2.4.0", "", {}, "sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA=="],
 
-    "@ntustray/web-authentication-component": ["@ntustray/web-authentication-component@0.3.0", "", { "peerDependencies": { "react": "^18.3.1 || ^19.0.0" }, "optionalPeers": ["react"] }, "sha512-LE+myrpvST1GpQRZomQ3BDwQN5EZ+8U0iIjNZe/wTA+HX83OQwOPcvQO650L7HyYkpEY5Z15btjIwbosfx56Eg=="],
+    "@ntustray/web-authentication-component": ["@ntustray/web-authentication-component@0.4.0", "", { "peerDependencies": { "react": "^18.3.1 || ^19.0.0" }, "optionalPeers": ["react"] }, "sha512-dyN+9/Bc4Zou8+inA4hNXBlhchxQFjP8JLizh/XtuRYXIf/ZRICOwZD6vlwA8hfwxtSY4zYfpkSAyAYucKG0wA=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.156.0", "", {}, "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw=="],
 
@@ -435,7 +435,7 @@
 
     "mdurl": ["mdurl@2.1.0", "", {}, "sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg=="],
 
-    "micro-cues": ["micro-cues@https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00", {}, "sha512-LGetilSEulhgGNj/GPrgxJycvjxNFoKTvT77M6T9LjsEgUtluSaR2kVtCBMQ8Txvv+g+6kPelJwnEVXMNkmMnQ=="],
+    "micro-cues": ["micro-cues@0.1.5", "", {}, "sha512-0UBSSktPAMqgOhpjxRKorhO3fDGVbPNMSvIJWK4UHqPHTw6qsByKPfT1GKsY5o6T4YhHld2h9PO1P1CzCP+3WQ=="],
 
     "micromark-util-character": ["micromark-util-character@2.1.1", "", { "dependencies": { "micromark-util-symbol": "^2.0.0", "micromark-util-types": "^2.0.0" } }, "sha512-wv8tdUTJ3thSFFFJKtpYKOYiGP2+v96Hvk4Tu8KpCAsTMs6yi+nVmGh1syvSCsaxz45J6Jbw+9DD6g97+NV67Q=="],
 
